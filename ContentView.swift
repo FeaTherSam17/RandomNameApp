@@ -1,9 +1,8 @@
 import SwiftUI
-import Playgrounds
-
+import Foundation
 
 struct OptionName:Identifiable, Equatable {
-    let id: UUID
+    let id: UUID = UUID()
     let name: String
     let image: String
     let colorText: Color
@@ -12,8 +11,8 @@ struct ContentView: View {
     
     //Arreglo de opciones 
     private let options:[OptionName] = [
-        OptionName(id: UUID(), name: "Addy", image: "ButterflyAddy", colorText: Color(red: 0.16, green: 0.31, blue: 0.5)),
-        OptionName(id: UUID(), name: "Sam", image: "FeatherSam", colorText: Color(red: 0.25, green: 0.18, blue: 0.38)),
+        OptionName(name: "Addy", image: "ButterflyAddy", colorText: Color(red: 0.16, green: 0.31, blue: 0.5)),
+        OptionName(name: "Sam", image: "FeatherSam", colorText: Color(red: 0.25, green: 0.18, blue: 0.38)),
     ]
     
     //Estado iniciaal
@@ -27,25 +26,30 @@ struct ContentView: View {
         ZStack{
             fondoCrema.ignoresSafeArea()
             VStack(spacing:24){
+                
                 HStack{
-                    Circle()
-                        .fill(.white)
-                        .frame(width: 44, height: 44)
-                        .overlay(Image(systemName: "chevron.left")
-                            .foregroundColor(.black))
+//                    Circle()
+//                        .fill(.white)
+//                        .frame(width: 44, height: 44)
+//                        .overlay(Image(systemName: "chevron.left")
+//                            .foregroundColor(.black))
                 
                     Spacer()
                     
-                    Text("Choose your option")
+                    Text("Pick one")
+                        
                         .font(.subheadline.weight(.medium))
-                        .foregroundColor(.black)
+                                .foregroundStyle(.black)
+                                .frame(maxWidth: .infinity)
+                                .padding(.horizontal)
+                                .foregroundColor(.black)
                     Spacer()
-                    
-                    Circle()
-                        .fill(.white)
-                        .frame(width: 44, height: 44)
-                        .overlay(Image(systemName: "ellipsis")
-                            .foregroundColor(.black))
+//                    
+//                    Circle()
+//                        .fill(.white)
+//                        .frame(width: 44, height: 44)
+//                        .overlay(Image(systemName: "ellipsis")
+//                            .foregroundColor(.black))
                                        
                 }.padding(.horizontal)
                 //Titulo principal
@@ -54,7 +58,7 @@ struct ContentView: View {
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.black)
                     .padding(.horizontal)
-                
+                Spacer()
                 Image(currentSelection?.image ?? inicialImage)
                     .resizable()
                     .scaledToFit()
@@ -64,7 +68,7 @@ struct ContentView: View {
                         RoundedRectangle(cornerRadius: 24,style: .continuous)
                             .stroke(.black.opacity(0.2), lineWidth: 1)
                     )
-                    .id(currentSelection?.id ?? UUID())
+                    .id(currentSelection?.id)
                     .transition(.asymmetric(insertion: .scale.combined(with: .opacity), removal: .opacity))
                 
                 //Nombre dinamico
@@ -72,32 +76,38 @@ struct ContentView: View {
                     .font(.system(size: 40,weight: .bold,design: .serif))
                     .italic()
                     .foregroundStyle(currentSelection?.colorText ?? .black)
-                    .contentTransition(.numericText)
+                    .contentTransition(.numericText())
                 
                 Spacer()
                 
                 //Boton para generar
-                Button(action:generateOption){
+                Button(action: generateOption){
                     Text("Generate")
                         .font(.headline)
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical,18)
+                        .background(botonOscuro)
+                        .clipShape(RoundedRectangle(cornerRadius: 20,style: .continuous))
                         
                 }
+                .padding(.horizontal,24)
+                .padding(.bottom,16)
                 
             }
         }
     }
     
     private func generateOption(){
+        let candidatas = options.filter{$0.name != currentSelection?.name}
+        guard let elegida = candidatas.randomElement() else { return }
+    
+        withAnimation(.easeInOut(duration: 0.25)) {
+                    currentSelection = elegida
+                }
     }
 }
 
 #Preview {
     ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
 }
