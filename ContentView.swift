@@ -44,7 +44,7 @@ struct ContentView: View {
                                 .padding(.horizontal)
                                 .foregroundColor(.black)
                     Spacer()
-//                    
+//
 //                    Circle()
 //                        .fill(.white)
 //                        .frame(width: 44, height: 44)
@@ -98,13 +98,12 @@ struct ContentView: View {
         }
     }
     
-    private func generateOption(){
-        let candidatas = options.filter{$0.name != currentSelection?.name}
-        guard let elegida = candidatas.randomElement() else { return }
-    
+    private func generateOption() {
+        guard let elegida = options.randomElement() else { return }
+
         withAnimation(.easeInOut(duration: 0.25)) {
-                    currentSelection = elegida
-                }
+            currentSelection = elegida
+        }
     }
 }
 
