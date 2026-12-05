@@ -80,6 +80,25 @@ struct ContentView: View {
                 
                 Spacer()
                 
+                //Boton para reiniciar
+                
+                Button {
+                    withAnimation(.easeInOut(duration: 0.25)) {
+                        currentSelection = nil
+                    }
+                } label: {
+                    Label("Restart", systemImage: "arrow.counterclockwise")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.black.opacity(0.65))
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(.black.opacity(0.06))
+                        .clipShape(Capsule())
+                }
+                .disabled(currentSelection == nil)
+                .opacity(currentSelection == nil ? 0.35 : 1)
+                
+                
                 //Boton para generar
                 Button(action: generateOption){
                     Text("Generate")
